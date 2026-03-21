@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MISE Score</title>
+<link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxODAiIGhlaWdodD0iMTgwIiB2aWV3Qm94PSIwIDAgMTgwIDE4MCI+CiAgPHJlY3Qgd2lkdGg9IjE4MCIgaGVpZ2h0PSIxODAiIHJ4PSIzOCIgZmlsbD0iI2ZkZjZmOCIvPgogIDwhLS0gY29ycG8gdXRlcm8gLS0+CiAgPHBhdGggZD0iTTkwIDExNQogICAgQzY4IDExNSA1NCAxMDAgNTQgODIKICAgIEM1NCA2NCA2NiA1NCA3OCA1NAogICAgQzc4IDU0IDgwIDQ0IDkwIDQ0CiAgICBDMTAwIDQ0IDEwMiA1NCAxMDIgNTQKICAgIEMxMTQgNTQgMTI2IDY0IDEyNiA4MgogICAgQzEyNiAxMDAgMTEyIDExNSA5MCAxMTVaIgogICAgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZDQ4MjlhIiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8IS0tIHR1YmEgc2luaXN0cmEgLS0+CiAgPHBhdGggZD0iTTU0IDc4IEM0NCA3MiAzNCA3NCAzMCA2OCIKICAgIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2Q0ODI5YSIgc3Ryb2tlLXdpZHRoPSI0LjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDwhLS0gb3ZhaWEgc2luaXN0cmEgLS0+CiAgPGVsbGlwc2UgY3g9IjI3IiBjeT0iNjUiIHJ4PSI3IiByeT0iNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZDQ4MjlhIiBzdHJva2Utd2lkdGg9IjQiLz4KICA8IS0tIHR1YmEgZGVzdHJhIC0tPgogIDxwYXRoIGQ9Ik0xMjYgNzggQzEzNiA3MiAxNDYgNzQgMTUwIDY4IgogICAgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZDQ4MjlhIiBzdHJva2Utd2lkdGg9IjQuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgPCEtLSBvdmFpYSBkZXN0cmEgLS0+CiAgPGVsbGlwc2UgY3g9IjE1MyIgY3k9IjY1IiByeD0iNyIgcnk9IjUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2Q0ODI5YSIgc3Ryb2tlLXdpZHRoPSI0Ii8+CiAgPCEtLSBjZXJ2aWNlIC0tPgogIDxwYXRoIGQ9Ik04MiAxMTUgTDgyIDEyNCBROTAgMTMwIDk4IDEyNCBMOTggMTE1IgogICAgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZDQ4MjlhIiBzdHJva2Utd2lkdGg9IjQuNSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+Cjwvc3ZnPg==">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="MISE Score">
+<meta name="theme-color" content="#f2f2f7">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #f2f2f7;
+    color: #000;
+    font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+  }
+  .container { max-width: 640px; margin: 0 auto; padding-bottom: 5rem; }
+
+  /* NAV */
+  .nav {
+    background: rgba(242,242,247,0.94);
+    backdrop-filter: blur(20px);
+    border-bottom: 0.5px solid rgba(60,60,67,0.18);
+    padding: 14px 20px 12px;
+    text-align: center;
+    position: sticky; top: 0; z-index: 10;
+  }
+  .nav h1 { font-size: 17px; font-weight: 600; color: #000; }
+  .nav p  { font-size: 12px; color: #6c6c70; margin-top: 3px; }
+
+  /* SECTION HEADER */
+  .sec-header {
+    font-size: 13px; font-weight: 600; color: #6c6c70;
+    text-transform: uppercase; letter-spacing: 0.5px;
+    margin: 28px 0 10px 6px;
+  }
+
+  /* PARAM ROW */
+  .param-row {
+    background: #fff;
+    border-radius: 16px;
+    padding: 14px 16px 16px;
+    margin-bottom: 10px;
+  }
+  .param-row h2 {
+    font-size: 15px; font-weight: 500; color: #000;
+    margin-bottom: 12px;
+  }
+  .opts { display: flex; flex-wrap: wrap; gap: 8px; }
+
+  /* OPTION BUTTONS */
+  .opt {
+    background: #e5e5ea;
+    color: #1c1c1e;
+    border: none;
+    border-radius: 10px;
+    padding: 8px 14px;
+    font-size: 14px; font-weight: 500;
+    font-family: inherit;
+    cursor: pointer;
+    display: inline-flex; align-items: center; gap: 6px;
+    transition: background 0.15s, color 0.15s;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .opt .badge {
+    font-size: 12px; font-weight: 700;
+    background: rgba(0,0,0,0.1);
+    color: #555;
+    border-radius: 6px;
+    padding: 1px 6px;
+  }
+  .opt.sel { background: #007aff; color: #fff; }
+  .opt.sel .badge { background: rgba(255,255,255,0.25); color: #fff; }
+
+  /* SCORE CARD */
+  .score-card {
+    background: #fff;
+    border-radius: 16px;
+    padding: 24px 20px 20px;
+    text-align: center;
+    margin-bottom: 10px;
+  }
+  .score-eyebrow { font-size: 13px; color: #6c6c70; font-weight: 500; margin-bottom: 6px; }
+  .score-big { font-size: 68px; font-weight: 700; letter-spacing: -3px; line-height: 1; color: #000; }
+  .score-denom { font-size: 26px; font-weight: 300; color: #6c6c70; }
+  .bar-track { height: 6px; background: #e5e5ea; border-radius: 99px; margin: 16px 0 14px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 99px; width: 0%; background: #007aff; transition: width 0.4s ease, background 0.3s; }
+  .pill {
+    display: inline-block; border-radius: 99px;
+    padding: 8px 20px; font-size: 14px; font-weight: 600;
+  }
+  .p-empty    { background: #e5e5ea; color: #6c6c70; }
+  .p-follow   { background: rgba(52,199,89,0.15); color: #34c759; }
+  .p-border   { background: rgba(255,149,0,0.15); color: #ff9500; }
+  .p-surgery  { background: rgba(255,59,48,0.12); color: #ff3b30; }
+  .verdict-sub { font-size: 13px; color: #6c6c70; margin-top: 10px; line-height: 1.55; padding: 0 6px; }
+
+  /* RESET */
+  .reset-card {
+    background: #fff; border-radius: 16px;
+    padding: 0; overflow: hidden; margin-bottom: 10px;
+  }
+  .reset-btn {
+    width: 100%; background: none; border: none;
+    padding: 15px; font-size: 15px; font-weight: 500;
+    font-family: inherit; color: #ff3b30; cursor: pointer;
+  }
+
+  .ref { font-size: 11.5px; color: #6c6c70; text-align: center; line-height: 1.7; padding: 8px 4px 0; }
+
+  .pad { padding: 0 16px; }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="nav">
+    <h1>MISE Score</h1>
+    <p>Muzii et al. · Sapienza · Semin Reprod Med 2017</p>
+  </div>
+
+  <div class="pad">
+    <div class="sec-header">Parametri clinici</div>
+    <div id="rows"></div>
+
+    <div class="sec-header">Risultato</div>
+    <div class="score-card">
+      <div class="score-eyebrow">Punteggio totale</div>
+      <div class="score-big" id="sNum">—</div>
+      <div class="bar-track"><div class="bar-fill" id="sBar"></div></div>
+      <div class="pill p-empty" id="sPill">Seleziona i parametri</div>
+      <div class="verdict-sub" id="sSub"></div>
+    </div>
+
+    <div class="reset-card">
+      <button class="reset-btn" onclick="doReset()">Azzera tutti i parametri</button>
+    </div>
+
+    <div class="ref">
+      Muzii L et al. "A new proposal for the indication to surgery in endometrioma: the MISE score."<br>
+      <em>Semin Reprod Med.</em> 2017;35(1):35–40 · Sapienza Università di Roma
+    </div>
+  </div>
+
+</div>
+<script>
+var DATA = [
+  {id:"size", label:"Dimensioni dell'endometrioma",
+   opts:[{t:"< 3 cm",p:0},{t:"3 – 5 cm",p:1},{t:"> 5 cm",p:2},{t:"> 10 cm",p:3}]},
+  {id:"growth", label:"Crescita negli ultimi 6 mesi",
+   opts:[{t:"≤ 1 cm / 6 mesi",p:0},{t:"> 1 cm / 6 mesi",p:1}]},
+  {id:"pain", label:"Dolore pelvico",
+   opts:[{t:"Assente / lieve",p:0},{t:"Moderato / severo",p:2}]},
+  {id:"infertility", label:"Infertilità",
+   opts:[{t:"Assente",p:0},{t:"Presente",p:2}]},
+  {id:"echo", label:"Caratteristiche ecografiche",
+   opts:[{t:"Tipica",p:0},{t:"Atipica",p:2},{t:"Atipica + vascolarizzazione",p:3}]},
+  {id:"oncology", label:"Storia oncologica",
+   opts:[{t:"Assente",p:0},{t:"Familiare",p:1},{t:"Personale",p:2}]},
+  {id:"recurrence", label:"Endometrioma recidivo",
+   opts:[{t:"No",p:0},{t:"Sì",p:1}]},
+  {id:"age", label:"Età",
+   opts:[{t:"≤ 40 anni",p:0},{t:"> 40 anni",p:1}]}
+];
+
+var sel = {};
+
+function build() {
+  var container = document.getElementById('rows');
+  DATA.forEach(function(param) {
+    var row = document.createElement('div');
+    row.className = 'param-row';
+    row.id = 'row-' + param.id;
+
+    var title = document.createElement('h2');
+    title.textContent = param.label;
+    row.appendChild(title);
+
+    var wrap = document.createElement('div');
+    wrap.className = 'opts';
+
+    param.opts.forEach(function(o) {
+      var btn = document.createElement('button');
+      btn.className = 'opt';
+      btn.dataset.pid = param.id;
+      btn.dataset.pts = o.p;
+      btn.innerHTML = o.t + ' <span class="badge">' + o.p + ' pt</span>';
+      btn.addEventListener('click', function() {
+        sel[param.id] = o.p;
+        // update button states for this param only
+        wrap.querySelectorAll('.opt').forEach(function(b){ b.classList.remove('sel'); });
+        btn.classList.add('sel');
+        updateScore();
+      });
+      wrap.appendChild(btn);
+    });
+
+    row.appendChild(wrap);
+    container.appendChild(row);
+  });
+}
+
+function updateScore() {
+  var keys = Object.keys(sel);
+  var total = 0;
+  keys.forEach(function(k){ total += sel[k]; });
+
+  var sNum  = document.getElementById('sNum');
+  var sBar  = document.getElementById('sBar');
+  var sPill = document.getElementById('sPill');
+  var sSub  = document.getElementById('sSub');
+
+  if (keys.length === 0) {
+    sNum.innerHTML = '—';
+    sBar.style.width = '0%';
+    sPill.className = 'pill p-empty';
+    sPill.textContent = 'Seleziona i parametri';
+    sSub.textContent = '';
+    return;
+  }
+
+  sNum.innerHTML = total + '<span class="score-denom"> / 14</span>';
+  sBar.style.width = Math.min((total/14)*100, 100) + '%';
+
+  if (total <= 2) {
+    sBar.style.background = '#34c759';
+    sPill.className = 'pill p-follow';
+    sPill.textContent = '✓ Follow-up consigliato';
+    sSub.textContent = 'Punteggio basso: la chirurgia non è indicata. Si raccomanda monitoraggio clinico ed ecografico.';
+  } else if (total === 3) {
+    sBar.style.background = '#ff9500';
+    sPill.className = 'pill p-border';
+    sPill.textContent = '⚠ Valutazione individualizzata';
+    sSub.textContent = 'Punteggio borderline. La decisione va discussa considerando il contesto clinico completo.';
+  } else {
+    sBar.style.background = '#ff3b30';
+    sPill.className = 'pill p-surgery';
+    sPill.textContent = '● Chirurgia indicata';
+    sSub.textContent = "Il punteggio suggerisce che la chirurgia è l'approccio più sicuro. Valutare con il team multidisciplinare.";
+  }
+}
+
+function doReset() {
+  sel = {};
+  document.querySelectorAll('.opt').forEach(function(b){ b.classList.remove('sel'); });
+  updateScore();
+}
+
+build();
+</script>
+</body>
+</html>
